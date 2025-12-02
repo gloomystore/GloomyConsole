@@ -1,97 +1,654 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🌙 GloomyConsole
 
-# Getting Started
+**안드로이드를 위한 강력한 모바일 JavaScript 콘솔**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+전문가급 Monaco 에디터, 실시간 콘솔 출력, 코드 스니펫 관리 기능으로 안드로이드 기기에서 직접 JavaScript 코드를 작성하고 실행하며 디버깅하세요.
 
-## Step 1: Start Metro
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![React Native](https://img.shields.io/badge/React%20Native-0.76-61dafb.svg)
+![Platform](https://img.shields.io/badge/platform-Android-green.svg)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## ✨ 주요 기능
 
-```sh
-# Using npm
+- 🎨 **Monaco 에디터** - 구문 강조 기능이 있는 전문가급 코드 에디터
+- ⚡ **실시간 실행** - JavaScript 코드를 즉시 실행
+- 📝 **콘솔 출력** - 로그, 에러, 경고 메시지 확인
+- 💾 **자동 저장** - 30초마다 코드가 자동으로 저장됨
+- ⏪ **실행 취소/다시 실행** - 50단계의 변경 이력 관리
+- 📚 **스니펫 관리자** - 코드 스니펫 저장 및 정리
+- 🌐 **오프라인 지원** - 완전한 오프라인 작동
+- 🔄 **최신 JavaScript** - Babel을 통한 ES6+ 지원
+- 🎯 **광고 없음** - 깔끔하고 집중할 수 있는 코딩 환경
+
+---
+
+## 📱 스크린샷
+
+_(여기에 앱 스크린샷을 추가하세요)_
+
+---
+
+## 🚀 빠른 시작
+
+### 사전 요구사항
+
+시작하기 전에 다음 항목들이 설치되어 있는지 확인하세요:
+
+#### macOS용:
+
+- **Homebrew** - [여기서 설치](https://brew.sh/)
+- **Node.js 18+** - `brew install node`
+- **Watchman** - `brew install watchman`
+- **JDK 17** - `brew install --cask zulu@17`
+- **Android Studio** - `brew install --cask android-studio`
+
+#### Windows용:
+
+- **Node.js 18+** - [여기서 다운로드](https://nodejs.org/)
+- **JDK 17** - [여기서 다운로드](https://www.azul.com/downloads/?package=jdk#zulu)
+- **Android Studio** - [여기서 다운로드](https://developer.android.com/studio)
+
+---
+
+## 🛠️ 설치
+
+### 1단계: 저장소 클론
+
+```bash
+git clone https://github.com/yourusername/GloomyConsole.git
+cd GloomyConsole
+```
+
+### 2단계: 의존성 설치
+
+```bash
+npm install
+```
+
+### 3단계: 환경 설정
+
+#### macOS 설정
+
+**1. Android Studio 설치**
+
+```bash
+brew install --cask android-studio
+```
+
+**2. Android SDK 구성**
+
+Android Studio 실행:
+
+- **"More Actions"** → **"SDK Manager"** 클릭
+- **SDK Platforms** 탭:
+  - ✅ Android 14.0 (API 34)
+  - ✅ Android 13.0 (API 33)
+- **SDK Tools** 탭:
+  - ✅ Android SDK Build-Tools
+  - ✅ Android SDK Command-line Tools
+  - ✅ Android SDK Platform-Tools
+  - ✅ Android Emulator
+- **"Apply"** 클릭하고 설치 완료까지 대기
+
+**3. 환경 변수 설정**
+
+`~/.zshrc` (또는 bash 사용 시 `~/.bash_profile`)에 추가:
+
+```bash
+# Android 개발 환경
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH=$PATH:$ANDROID_HOME/tools
+export PATH=$PATH:$ANDROID_HOME/tools/bin
+
+# Java
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
+```
+
+변경사항 적용:
+
+```bash
+source ~/.zshrc
+```
+
+**4. 설치 확인**
+
+```bash
+node --version    # v18+ 표시되어야 함
+java -version     # 17.x 표시되어야 함
+adb --version     # Android Debug Bridge 버전 표시되어야 함
+```
+
+#### Windows 설정
+
+**1. Android Studio 설치**
+
+[developer.android.com/studio](https://developer.android.com/studio)에서 다운로드 및 설치
+
+**2. Android SDK 구성**
+
+Android Studio 실행:
+
+- **"More Actions"** → **"SDK Manager"** 클릭
+- **SDK Platforms** 탭:
+  - ✅ Android 14.0 (API 34)
+  - ✅ Android 13.0 (API 33)
+- **SDK Tools** 탭:
+  - ✅ Android SDK Build-Tools
+  - ✅ Android SDK Command-line Tools
+  - ✅ Android SDK Platform-Tools
+  - ✅ Android Emulator
+- **"Apply"** 클릭하고 설치 완료까지 대기
+
+**3. 환경 변수 설정**
+
+**시스템 속성** → **환경 변수** 열기
+
+다음 변수 추가:
+
+```
+ANDROID_HOME: C:\\Users\\사용자이름\\AppData\\Local\\Android\\Sdk
+JAVA_HOME: C:\\Program Files\\Zulu\\zulu-17
+```
+
+**Path**에 추가:
+
+```
+%ANDROID_HOME%\\platform-tools
+%ANDROID_HOME%\\emulator
+%ANDROID_HOME%\\tools
+%ANDROID_HOME%\\tools\\bin
+%JAVA_HOME%\\bin
+```
+
+**4. 설치 확인**
+
+명령 프롬프트 열기:
+
+```cmd
+node --version    # v18+ 표시되어야 함
+java -version     # 17.x 표시되어야 함
+adb --version     # Android Debug Bridge 버전 표시되어야 함
+```
+
+---
+
+## 📱 앱 실행하기
+
+### 옵션 1: Android 에뮬레이터 사용 (권장)
+
+**1. 에뮬레이터 생성**
+
+Android Studio 열기:
+
+- **Tools** → **Device Manager**
+- **"Create Device"** 클릭
+- **Pixel 5** 선택 → **Next**
+- **Tiramisu (API 33)** 선택 → **Next**
+- 이름: `Pixel_5_API_33`
+- **Finish** 클릭
+
+**2. 에뮬레이터 시작**
+
+#### macOS:
+
+```bash
+emulator -avd Pixel_5_API_33 &
+```
+
+#### Windows:
+
+```cmd
+emulator -avd Pixel_5_API_33
+```
+
+또는 Android Studio GUI 사용: **Device Manager** → ▶️ 버튼 클릭
+
+**3. Metro 번들러 시작**
+
+```bash
+npm start
+```
+
+**4. 앱 실행 (새 터미널에서)**
+
+#### macOS:
+
+```bash
+# 환경 변수 설정 (.zshrc에 없는 경우)
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# 실행
+npm run android
+```
+
+#### Windows:
+
+```cmd
+npm run android
+```
+
+앱이 자동으로 에뮬레이터에 설치되고 실행됩니다!
+
+### 옵션 2: 실제 기기 사용
+
+**1. USB 디버깅 활성화**
+
+안드로이드 기기에서:
+
+- **설정** → **휴대전화 정보**
+- **빌드 번호**를 7번 탭 (개발자 옵션 활성화)
+- **설정** → **개발자 옵션**으로 돌아가기
+- **USB 디버깅** 활성화
+
+**2. 기기 연결**
+
+USB로 연결 후 확인:
+
+```bash
+adb devices
+# 다음과 같이 표시되어야 함: List of devices attached
+#                           XXXXXX    device
+```
+
+**3. 앱 실행**
+
+```bash
+# 터미널 1: Metro
 npm start
 
-# OR using Yarn
-yarn start
+# 터미널 2: 빌드 & 설치
+npm run android
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🎮 앱 사용법
 
-### Android
+### 에디터 화면
 
-```sh
-# Using npm
+1. **코드 작성** - Monaco 에디터에서 JavaScript 입력
+2. **코드 실행** - "Run Code" 버튼 클릭
+3. **결과 확인** - 출력 패널에서 콘솔 로그 확인
+4. **실행 취소/다시 실행** - ⟲ ⟳ 버튼으로 히스토리 탐색
+5. **저장** - 💾 버튼을 눌러 스니펫으로 저장
+
+### 코드 예제
+
+```javascript
+// 기본 로깅
+console.log('안녕하세요, 세계!');
+
+// 변수와 함수
+const add = (a, b) => a + b;
+console.log('2 + 3 =', add(2, 3));
+
+// 배열과 반복문
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(n => n * 2);
+console.log('2배:', doubled);
+
+// 객체
+const user = {
+  name: '홍길동',
+  age: 30,
+  greet() {
+    console.log(`안녕하세요, 저는 ${this.name}입니다`);
+  },
+};
+user.greet();
+
+// 에러 처리
+try {
+  throw new Error('이것은 에러입니다!');
+} catch (e) {
+  console.error(e.message);
+}
+
+// 경고
+console.warn('이것은 경고입니다!');
+```
+
+### 기능 설명
+
+#### 자동 저장
+
+- 코드가 30초마다 자동으로 저장됩니다
+- 앱을 다시 열면 복원됩니다
+
+#### 실행 취소/다시 실행
+
+- 최대 50단계의 히스토리 저장
+- ⟲를 눌러 실행 취소, ⟳를 눌러 다시 실행
+
+#### 스니펫
+
+- 자주 사용하는 코드 저장
+- Snippets 탭에서 접근
+- 탭하여 에디터에 로드
+
+---
+
+## 🔧 개발
+
+### 프로젝트 구조
+
+```
+GloomyConsole/
+├── src/
+│   ├── components/
+│   │   ├── CodeEditor.tsx        # Monaco 에디터 래퍼
+│   │   └── ConsoleOutput.tsx     # 콘솔 출력 디스플레이
+│   ├── screens/
+│   │   ├── EditorScreen.tsx      # 메인 에디터 화면
+│   │   └── SnippetsScreen.tsx    # 저장된 스니펫
+│   ├── hooks/
+│   │   └── useCodeHistory.ts     # 실행 취소/다시 실행 로직
+│   ├── services/
+│   │   └── StorageService.ts     # AsyncStorage 래퍼
+│   └── App.tsx                   # 루트 컴포넌트
+├── android/                       # Android 네이티브 코드
+├── ios/                          # iOS 네이티브 코드 (향후)
+└── package.json
+```
+
+### 주요 기술
+
+- **React Native 0.76** - 모바일 프레임워크
+- **Monaco Editor** - 코드 에디터 (WebView 사용)
+- **Babel Standalone** - ES6+ 트랜스파일
+- **AsyncStorage** - 로컬 데이터 저장
+- **React Navigation** - 화면 네비게이션
+- **React Native Vector Icons** - UI 아이콘
+
+### 사용 가능한 스크립트
+
+```bash
+# Metro 번들러 시작
+npm start
+
+# Android에서 실행
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# iOS에서 실행 (macOS 전용, 향후 지원)
 npm run ios
 
-# OR using Yarn
-yarn ios
+# 테스트 실행
+npm test
+
+# 코드 린팅
+npm run lint
+
+# 타입 체크
+npx tsc --noEmit
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### 디버깅
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+#### Metro 로그
 
-## Step 3: Modify your app
+모든 `console.log()` 구문이 Metro 터미널에 표시됩니다.
 
-Now that you have successfully run the app, let's make changes!
+#### Chrome DevTools (WebView용)
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+1. Chrome 열기
+2. `chrome://inspect` 이동
+3. "WebView in com.gloomyconsole" 찾기
+4. **"inspect"** 클릭
+5. Elements, Console, Network 탭 사용
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+#### React Native DevTools
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+앱에서:
 
-## Congratulations! :tada:
+- `Cmd + M` (macOS) 또는 `Ctrl + M` (Windows) 누르기
+- "Debug" 또는 "Show DevTools" 선택
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 🐛 문제 해결
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### 일반적인 문제
 
-# Troubleshooting
+#### "Unable to load script" 오류
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+```bash
+# 캐시 삭제 후 재시작
+npm start -- --reset-cache
 
-# Learn More
+# 다른 터미널에서
+npm run android
+```
 
-To learn more about React Native, take a look at the following resources:
+#### "SDK location not found" 오류
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```bash
+# macOS
+echo "sdk.dir=$HOME/Library/Android/sdk" > android/local.properties
+
+# Windows
+echo sdk.dir=C:\\\\Users\\\\사용자이름\\\\AppData\\\\Local\\\\Android\\\\Sdk > android\\local.properties
+```
+
+#### "adb: command not found" (macOS)
+
+```bash
+# ~/.zshrc에 추가
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# 적용
+source ~/.zshrc
+```
+
+#### "adb: command not found" (Windows)
+
+시스템 환경 변수 Path에 추가:
+
+```
+C:\\Users\\사용자이름\\AppData\\Local\\Android\\Sdk\\platform-tools
+```
+
+#### Metro 포트가 이미 사용 중
+
+```bash
+# 8081 포트를 사용하는 프로세스 찾기
+lsof -i :8081  # macOS
+netstat -ano | findstr :8081  # Windows
+
+# 프로세스 종료
+kill -9 <PID>  # macOS
+taskkill /PID <PID> /F  # Windows
+
+# 또는 다른 포트 사용
+npm start -- --port 8888
+npm run android -- --port 8888
+```
+
+#### Gradle 빌드 실패
+
+```bash
+# 클린 빌드
+cd android
+./gradlew clean  # macOS
+gradlew.bat clean  # Windows
+cd ..
+
+# 재빌드
+npm run android
+```
+
+#### 앱 실행 시 충돌
+
+```bash
+# 모든 캐시 삭제
+rm -rf node_modules  # macOS
+rmdir /s /q node_modules  # Windows
+
+rm -rf android/app/build  # macOS
+rmdir /s /q android\\app\\build  # Windows
+
+npm install
+npm run android
+```
+
+---
+
+## 📦 프로덕션 빌드
+
+### 릴리스 APK 생성
+
+**1. Keystore 생성**
+
+```bash
+cd android/app
+keytool -genkeypair -v -storetype PKCS12 -keystore my-release-key.keystore -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000
+```
+
+**2. Gradle 설정**
+
+`android/gradle.properties` 편집:
+
+```properties
+RELEASE_STORE_FILE=my-release-key.keystore
+RELEASE_KEY_ALIAS=my-key-alias
+RELEASE_STORE_PASSWORD=비밀번호
+RELEASE_KEY_PASSWORD=비밀번호
+```
+
+`android/app/build.gradle` 편집:
+
+```gradle
+android {
+    signingConfigs {
+        release {
+            if (project.hasProperty('RELEASE_STORE_FILE')) {
+                storeFile file(RELEASE_STORE_FILE)
+                storePassword RELEASE_STORE_PASSWORD
+                keyAlias RELEASE_KEY_ALIAS
+                keyPassword RELEASE_KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+```
+
+**3. 릴리스 APK 빌드**
+
+```bash
+cd android
+./gradlew assembleRelease  # macOS
+gradlew.bat assembleRelease  # Windows
+```
+
+APK 위치: `android/app/build/outputs/apk/release/app-release.apk`
+
+**4. AAB 생성 (Play Store용)**
+
+```bash
+cd android
+./gradlew bundleRelease  # macOS
+gradlew.bat bundleRelease  # Windows
+```
+
+AAB 위치: `android/app/build/outputs/bundle/release/app-release.aab`
+
+---
+
+## 🚢 Google Play 출시
+
+1. **개발자 계정 생성** - [play.google.com/console](https://play.google.com/console)
+2. **앱 생성** - 앱 세부정보 입력
+3. **AAB 업로드** - `app-release.aab` 업로드
+4. **스토어 등록정보 작성**:
+   - 제목: GloomyConsole
+   - 짧은 설명: 모바일 JavaScript 콘솔
+   - 전체 설명: (주요 기능 섹션 참조)
+   - 스크린샷: 최소 2개의 휴대전화 스크린샷
+   - 앱 아이콘: 512x512 PNG
+   - 기능 그래픽: 1024x500 PNG
+5. **콘텐츠 등급** - 설문지 작성
+6. **가격 책정** - 무료
+7. **검토 제출**
+
+---
+
+## 🤝 기여하기
+
+기여를 환영합니다! 다음 단계를 따라주세요:
+
+1. 저장소 포크
+2. 기능 브랜치 생성 (`git checkout -b feature/멋진기능`)
+3. 변경사항 커밋 (`git commit -m '멋진 기능 추가'`)
+4. 브랜치에 푸시 (`git push origin feature/멋진기능`)
+5. Pull Request 열기
+
+### 코드 스타일
+
+- TypeScript 사용
+- ESLint 규칙 준수
+- hooks를 사용한 함수형 컴포넌트 사용
+- 복잡한 로직에 주석 추가
+
+---
+
+## 📄 라이선스
+
+이 프로젝트는 MIT 라이선스에 따라 라이선스가 부여됩니다 - 자세한 내용은 [LICENSE](LICENSE) 파일을 참조하세요.
+
+---
+
+## 🙏 감사의 말
+
+- **Monaco Editor** - Microsoft의 훌륭한 코드 에디터
+- **React Native Community** - 놀라운 도구와 라이브러리들
+- **Babel** - ES6+ 트랜스파일
+- **Material Icons** - 아름다운 아이콘
+
+---
+
+## 📧 연락처
+
+**프로젝트 링크:** [https://github.com/yourusername/GloomyConsole](https://github.com/yourusername/GloomyConsole)
+
+**이슈:** [https://github.com/yourusername/GloomyConsole/issues](https://github.com/yourusername/GloomyConsole/issues)
+
+---
+
+## 🗺️ 로드맵
+
+- [ ] iOS 지원
+- [ ] 코드 자동완성 제안
+- [ ] 외부 라이브러리 import (lodash, moment 등)
+- [ ] 코드 포매팅 (Prettier)
+- [ ] 테마 (다크 모드, 커스텀 테마)
+- [ ] 파일로 코드 내보내기
+- [ ] QR 코드로 스니펫 공유
+- [ ] 구문 오류 강조
+- [ ] 다중 파일 지원
+- [ ] Git 통합
+
+---
+
+## 📊 프로젝트 통계
+
+![GitHub stars](https://img.shields.io/github/stars/yourusername/GloomyConsole?style=social)
+![GitHub forks](https://img.shields.io/github/forks/yourusername/GloomyConsole?style=social)
+![GitHub issues](https://img.shields.io/github/issues/yourusername/GloomyConsole)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/GloomyConsole)
+
+---
+
+**모바일 개발자를 위해 ❤️로 만들었습니다**

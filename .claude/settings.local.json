@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(pod install)",
+      "Bash(export PATH=\"$HOME/.rbenv/shims:$HOME/.gem/ruby/3.0.0/bin:/usr/local/bin:/opt/homebrew/bin:$PATH\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

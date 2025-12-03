@@ -10,7 +10,6 @@ cd "$SCRIPT_DIR"
 
 # 현재 버전 읽기
 CURRENT_VERSION=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' package.json | head -1 | grep -o '"[^"]*"$' | tr -d '"')
-CURRENT_VERSION_CODE=$(grep -o 'versionCode[[:space:]]*[0-9]*' android/app/build.gradle | grep -o '[0-9]*')
 
 # 새 버전 입력 받기
 read -p "version (now: $CURRENT_VERSION): " NEW_VERSION
@@ -25,18 +24,14 @@ fi
 IFS='.' read -r MAJOR MINOR PATCH <<< "$NEW_VERSION"
 NEW_VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
 
-# 1. package.json 업데이트
+# 1. package.json 업데이트 (Android는 package.json에서 자동으로 읽음)
 sed -i '' "s/\"version\": \"$CURRENT_VERSION\"/\"version\": \"$NEW_VERSION\"/" package.json
 
-# 2. android/app/build.gradle 업데이트
-sed -i '' "s/versionCode $CURRENT_VERSION_CODE/versionCode $NEW_VERSION_CODE/" android/app/build.gradle
-sed -i '' "s/versionName \"$CURRENT_VERSION\"/versionName \"$NEW_VERSION\"/" android/app/build.gradle
-
-# 3. ios/GloomyConsole/Info.plist 업데이트
+# 2. ios/GloomyConsole/Info.plist 업데이트
 sed -i '' "/<key>CFBundleShortVersionString<\/key>/,/<string>.*<\/string>/ s/<string>.*<\/string>/<string>$NEW_VERSION<\/string>/" ios/GloomyConsole/Info.plist
 sed -i '' "/<key>CFBundleVersion<\/key>/,/<string>.*<\/string>/ s/<string>.*<\/string>/<string>$NEW_VERSION_CODE<\/string>/" ios/GloomyConsole/Info.plist
 
-# 4. latest.json 생성/업데이트 (GitHub Pages용)
+# 3. latest.json 생성/업데이트 (GitHub Pages용)
 TODAY=$(date +"%Y-%m-%d")
 cat > latest.json << EOF
 {
@@ -52,4 +47,4 @@ cat > latest.json << EOF
 }
 EOF
 
-echo "done: $CURRENT_VERSION → $NEW_VERSION (code: $CURRENT_VERSION_CODE → $NEW_VERSION_CODE)"
+echo "done: $CURRENT_VERSION → $NEW_VERSION (code: $NEW_VERSION_CODE)"

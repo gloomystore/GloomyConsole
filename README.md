@@ -1,12 +1,12 @@
 # 🌙 GloomyConsole
 
-**안드로이드를 위한 강력한 모바일 JavaScript 콘솔**
+**Android & iOS를 위한 강력한 모바일 JavaScript 콘솔**
 
-전문가급 Monaco 에디터, 실시간 콘솔 출력, 코드 스니펫 관리 기능으로 안드로이드 기기에서 직접 JavaScript 코드를 작성하고 실행하며 디버깅하세요.
+전문가급 CodeMirror 에디터, 실시간 콘솔 출력, 코드 스니펫 관리 기능으로 모바일 기기에서 직접 JavaScript 코드를 작성하고 실행하며 디버깅하세요.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![React Native](https://img.shields.io/badge/React%20Native-0.76-61dafb.svg)
-![Platform](https://img.shields.io/badge/platform-Android-green.svg)
+![License](docs/images/badge-license.svg)
+![React Native](docs/images/badge-react-native.svg)
+![Platform](docs/images/badge-platform.svg)
 
 ---
 
@@ -39,16 +39,20 @@ _(여기에 앱 스크린샷을 추가하세요)_
 #### macOS용:
 
 - **Homebrew** - [여기서 설치](https://brew.sh/)
-- **Node.js 18+** - `brew install node`
+- **Node.js 20+** - `brew install node`
 - **Watchman** - `brew install watchman`
 - **JDK 17** - `brew install --cask zulu@17`
 - **Android Studio** - `brew install --cask android-studio`
+- **Xcode** - Mac App Store에서 설치 (iOS 빌드용)
+- **CocoaPods** - `sudo gem install cocoapods` 또는 `brew install cocoapods`
 
 #### Windows용:
 
-- **Node.js 18+** - [여기서 다운로드](https://nodejs.org/)
+- **Node.js 20+** - [여기서 다운로드](https://nodejs.org/)
 - **JDK 17** - [여기서 다운로드](https://www.azul.com/downloads/?package=jdk#zulu)
 - **Android Studio** - [여기서 다운로드](https://developer.android.com/studio)
+
+> ⚠️ **참고:** iOS 빌드는 macOS에서만 가능합니다.
 
 ---
 
@@ -67,7 +71,15 @@ cd GloomyConsole
 npm install
 ```
 
-### 3단계: 환경 설정
+### 3단계: iOS 의존성 설치 (macOS 전용)
+
+```bash
+cd ios && pod install && cd ..
+```
+
+> 💡 `pod install`이 실패하면 `pod repo update` 후 다시 시도하세요.
+
+### 4단계: 환경 설정
 
 #### macOS 설정
 
@@ -178,7 +190,9 @@ adb --version     # Android Debug Bridge 버전 표시되어야 함
 
 ## 📱 앱 실행하기
 
-### 옵션 1: Android 에뮬레이터 사용 (권장)
+### Android 실행
+
+#### 옵션 1: Android 에뮬레이터 사용 (권장)
 
 **1. 에뮬레이터 생성**
 
@@ -234,7 +248,7 @@ npm run android
 
 앱이 자동으로 에뮬레이터에 설치되고 실행됩니다!
 
-### 옵션 2: 실제 기기 사용
+#### 옵션 2: 실제 Android 기기 사용
 
 **1. USB 디버깅 활성화**
 
@@ -265,13 +279,76 @@ npm start
 npm run android
 ```
 
+### iOS 실행 (macOS 전용)
+
+#### 옵션 1: iOS 시뮬레이터 사용 (권장)
+
+**1. Xcode 명령줄 도구 설치**
+
+```bash
+xcode-select --install
+```
+
+**2. 시뮬레이터 시작**
+
+Xcode 열기:
+- **Xcode** → **Open Developer Tool** → **Simulator**
+- 또는 터미널에서: `open -a Simulator`
+
+**3. Metro 번들러 시작**
+
+```bash
+npm start
+```
+
+**4. 앱 실행 (새 터미널에서)**
+
+```bash
+npm run ios
+```
+
+특정 시뮬레이터 지정:
+
+```bash
+npm run ios -- --simulator="iPhone 15 Pro"
+```
+
+#### 옵션 2: 실제 iOS 기기 사용
+
+**1. Apple Developer 계정 설정**
+
+Xcode에서:
+- **Xcode** → **Settings** → **Accounts**
+- Apple ID 추가 (무료 계정도 가능)
+
+**2. 프로젝트 설정**
+
+Xcode에서 `ios/GloomyConsole.xcworkspace` 열기:
+- **Signing & Capabilities** 탭 선택
+- **Team** 선택 (본인 Apple ID)
+- **Bundle Identifier**가 고유한지 확인
+
+**3. 기기 연결 및 실행**
+
+```bash
+# Metro 시작
+npm start
+
+# 기기에서 실행
+npm run ios -- --device
+```
+
+또는 Xcode에서 직접:
+- 상단에서 연결된 기기 선택
+- ▶️ (Run) 버튼 클릭
+
 ---
 
 ## 🎮 앱 사용법
 
 ### 에디터 화면
 
-1. **코드 작성** - Monaco 에디터에서 JavaScript 입력
+1. **코드 작성** - CodeMirror 에디터에서 JavaScript 입력
 2. **코드 실행** - "Run Code" 버튼 클릭
 3. **결과 확인** - 출력 패널에서 콘솔 로그 확인
 4. **실행 취소/다시 실행** - ⟲ ⟳ 버튼으로 히스토리 탐색
@@ -352,18 +429,19 @@ GloomyConsole/
 │   │   └── StorageService.ts     # AsyncStorage 래퍼
 │   └── App.tsx                   # 루트 컴포넌트
 ├── android/                       # Android 네이티브 코드
-├── ios/                          # iOS 네이티브 코드 (향후)
+├── ios/                          # iOS 네이티브 코드
 └── package.json
 ```
 
 ### 주요 기술
 
-- **React Native 0.76** - 모바일 프레임워크
-- **Monaco Editor** - 코드 에디터 (WebView 사용)
+- **React Native 0.76** - 크로스플랫폼 모바일 프레임워크
+- **CodeMirror 6** - 코드 에디터 (WebView 사용)
 - **Babel Standalone** - ES6+ 트랜스파일
 - **AsyncStorage** - 로컬 데이터 저장
-- **React Navigation** - 화면 네비게이션
-- **React Native Vector Icons** - UI 아이콘
+- **React Navigation** - Drawer 네비게이션
+- **React Native Vector Icons** - Material 아이콘
+- **React Native WebView** - 코드 에디터 및 실행 엔진
 
 ### 사용 가능한 스크립트
 
@@ -374,8 +452,11 @@ npm start
 # Android에서 실행
 npm run android
 
-# iOS에서 실행 (macOS 전용, 향후 지원)
+# iOS에서 실행 (macOS 전용)
 npm run ios
+
+# iOS 특정 시뮬레이터에서 실행
+npm run ios -- --simulator="iPhone 15 Pro"
 
 # 테스트 실행
 npm test
@@ -482,6 +563,43 @@ cd ..
 npm run android
 ```
 
+#### CocoaPods 설치 실패 (iOS)
+
+```bash
+# CocoaPods 캐시 삭제
+cd ios
+pod cache clean --all
+rm -rf Pods
+rm Podfile.lock
+
+# 다시 설치
+pod repo update
+pod install
+cd ..
+```
+
+#### Xcode 빌드 오류 "No bundle URL present"
+
+```bash
+# Metro가 실행 중인지 확인
+npm start
+
+# 다른 터미널에서
+npm run ios
+```
+
+#### iOS 시뮬레이터가 느림
+
+Xcode에서:
+- **Product** → **Destination** → 더 낮은 iOS 버전의 시뮬레이터 선택
+- 또는 실제 기기 사용 권장
+
+#### "Signing requires a development team" 오류
+
+Xcode에서 `ios/GloomyConsole.xcworkspace` 열기:
+- **Signing & Capabilities** 탭
+- **Team** 드롭다운에서 본인 Apple ID 선택
+
 #### 앱 실행 시 충돌
 
 ```bash
@@ -565,6 +683,39 @@ gradlew.bat bundleRelease  # Windows
 
 AAB 위치: `android/app/build/outputs/bundle/release/app-release.aab`
 
+### iOS 릴리스 빌드 (macOS 전용)
+
+**1. Apple Developer Program 가입**
+
+- [developer.apple.com](https://developer.apple.com/programs/) 에서 등록 (연 $99)
+- App Store 배포에 필수
+
+**2. Xcode에서 Archive 생성**
+
+```bash
+# Xcode에서 프로젝트 열기
+open ios/GloomyConsole.xcworkspace
+```
+
+Xcode에서:
+- 상단 기기 선택에서 **"Any iOS Device (arm64)"** 선택
+- **Product** → **Archive** 클릭
+- 빌드 완료까지 대기
+
+**3. App Store Connect에 업로드**
+
+Archive 완료 후:
+- **Organizer** 창이 자동으로 열림
+- **Distribute App** 클릭
+- **App Store Connect** 선택
+- 지시에 따라 업로드
+
+**4. TestFlight 또는 App Store 제출**
+
+[App Store Connect](https://appstoreconnect.apple.com)에서:
+- TestFlight: 내부/외부 테스터에게 배포
+- App Store: 검토 제출
+
 ---
 
 ## 🚢 Google Play 출시
@@ -629,11 +780,12 @@ AAB 위치: `android/app/build/outputs/bundle/release/app-release.aab`
 
 ## 🗺️ 로드맵
 
-- [ ] iOS 지원
+- [x] iOS 지원
+- [x] 테마 (다크 모드, 라이트 모드)
+- [x] 객체 트리 탐색기 (Chrome DevTools 스타일)
 - [ ] 코드 자동완성 제안
 - [ ] 외부 라이브러리 import (lodash, moment 등)
 - [ ] 코드 포매팅 (Prettier)
-- [ ] 테마 (다크 모드, 커스텀 테마)
 - [ ] 파일로 코드 내보내기
 - [ ] QR 코드로 스니펫 공유
 - [ ] 구문 오류 강조
@@ -644,10 +796,10 @@ AAB 위치: `android/app/build/outputs/bundle/release/app-release.aab`
 
 ## 📊 프로젝트 통계
 
-![GitHub stars](https://img.shields.io/github/stars/yourusername/GloomyConsole?style=social)
-![GitHub forks](https://img.shields.io/github/forks/yourusername/GloomyConsole?style=social)
-![GitHub issues](https://img.shields.io/github/issues/yourusername/GloomyConsole)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/GloomyConsole)
+![GitHub stars](docs/images/badge-github-stars.svg)
+![GitHub forks](docs/images/badge-github-forks.svg)
+![GitHub issues](docs/images/badge-github-issues.svg)
+![GitHub pull requests](docs/images/badge-github-prs.svg)
 
 ---
 

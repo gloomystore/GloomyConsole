@@ -1,4 +1,50 @@
 {
   "name": "GloomyConsole",
-  "displayName": "GloomyConsole"
+  "displayName": "Gloomy Console",
+  "description": "A powerful mobile JavaScript console and code editor for developers. Write, run, and debug JavaScript code directly on your mobile device.",
+  "platforms": ["android", "ios"],
+  "category": "developer-tools",
+  "tags": [
+    "javascript",
+    "console",
+    "code-editor",
+    "developer-tools",
+    "debugging",
+    "programming",
+    "ide",
+    "repl"
+  ],
+  "features": [
+    "Syntax Highlighting with CodeMirror",
+    "Interactive Console Output",
+    "Expandable Object Inspector (like Chrome DevTools)",
+    "Dark and Light Themes",
+    "Auto-save Code Snippets",
+    "Undo/Redo Support",
+    "ES6+ JavaScript Support",
+    "Landscape Mode Support"
+  ],
+  "android": {
+    "package": "com.gloomyconsole",
+    "adaptiveIcon": {
+      "foregroundImage": "./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "backgroundColor": "#0d0d0f"
+    },
+    "permissions": ["INTERNET"]
+  },
+  "ios": {
+    "bundleIdentifier": "com.gloomystore.gloomyconsole",
+    "supportsTablet": true
+  },
+  "author": {
+    "name": "GloomyStore",
+    "email": "support@gloomystore.com",
+    "url": "https://github.com/gloomystore"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gloomystore/gloomy-console"
+  },
+  "license": "MIT",
+  "privacyPolicy": "https://gloomystore.github.io/gloomy-console-versions/privacy-policy.html"
 }

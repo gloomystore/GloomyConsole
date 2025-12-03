@@ -144,6 +144,7 @@ const EditorScreen: React.FC = () => {
           type: data.type,
           message: data.message,
           timestamp: Date.now(),
+          data: data.data,
         },
       ]);
     } catch (error) {

@@ -1,3 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GloomyConsole</string>
+    <!-- 앱 기본 정보 -->
+    <string name="app_name">Gloomy Console</string>
+    <string name="app_name_short">JS Console</string>
+
+    <!-- 앱 설명 -->
+    <string name="app_description">A powerful mobile JavaScript console and code editor for developers</string>
+    <string name="app_description_long">Write, run, and debug JavaScript code directly on your Android device with syntax highlighting, auto-completion, and an interactive console output with expandable object inspection.</string>
+
+    <!-- Play Store용 -->
+    <string name="app_tagline">Your pocket JavaScript playground</string>
+
+    <!-- 앱 기능 설명 -->
+    <string name="feature_editor">Code Editor with Syntax Highlighting</string>
+    <string name="feature_console">Interactive Console Output</string>
+    <string name="feature_object_tree">Expandable Object Inspector</string>
+    <string name="feature_themes">Dark and Light Themes</string>
+    <string name="feature_autosave">Auto-save Code Snippets</string>
+
+    <!-- 개발자 정보 -->
+    <string name="developer_name">GloomyStore</string>
+    <string name="developer_url">https://github.com/gloomystore</string>
+    <string name="support_email">support@gloomystore.com</string>
+    <string name="privacy_policy_url">https://gloomystore.github.io/gloomy-console-versions/privacy-policy.html</string>
 </resources>

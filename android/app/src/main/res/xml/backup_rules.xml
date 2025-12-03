@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 백업할 데이터 -->
+    <include domain="sharedpref" path="." />
+
+    <!-- 백업에서 제외할 데이터 -->
+    <exclude domain="cache" path="." />
+    <exclude domain="no_backup" path="." />
+</full-backup-content>

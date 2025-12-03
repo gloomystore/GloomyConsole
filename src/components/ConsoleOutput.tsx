@@ -8,11 +8,13 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useTheme } from '../context/ThemeContext';
+import ObjectTree, { SerializedValue } from './ObjectTree';
 
 export interface ConsoleLog {
   type: 'log' | 'error' | 'warn' | 'info';
   message: string;
   timestamp: number;
+  data?: SerializedValue[];
 }
 
 interface ConsoleOutputProps {
@@ -79,11 +81,19 @@ const ConsoleOutput: React.FC<ConsoleOutputProps> = ({ logs, onClear }) => {
                 color={getLogColor(log.type)}
                 style={styles.logIcon}
               />
-              <Text
-                style={[styles.logText, { color: getLogColor(log.type) }]}
-                numberOfLines={0}>
-                {log.message}
-              </Text>
+              <View style={styles.logContent}>
+                {log.data && log.data.length > 0 ? (
+                  log.data.map((item, i) => (
+                    <ObjectTree key={i} data={item} />
+                  ))
+                ) : (
+                  <Text
+                    style={[styles.logText, { color: getLogColor(log.type) }]}
+                    numberOfLines={0}>
+                    {log.message}
+                  </Text>
+                )}
+              </View>
             </View>
           ))
         )}
@@ -134,8 +144,10 @@ const styles = StyleSheet.create({
     marginRight: 8,
     marginTop: 2,
   },
-  logText: {
+  logContent: {
     width: '90%',
+  },
+  logText: {
     fontSize: 13,
     fontFamily: 'monospace',
     lineHeight: 18,

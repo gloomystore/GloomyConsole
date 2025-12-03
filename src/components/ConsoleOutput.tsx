@@ -94,7 +94,7 @@ const ConsoleOutput: React.FC<ConsoleOutputProps> = ({ logs, onClear }) => {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: '100%',
   },
   header: {
     flexDirection: 'row',
@@ -111,11 +111,10 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   logsContainer: {
-    flex: 1,
+    height: '80%',
   },
   logsContentContainer: {
     padding: 8,
-    flexGrow: 1,
   },
   emptyText: {
     textAlign: 'center',
@@ -134,10 +133,9 @@ const styles = StyleSheet.create({
   logIcon: {
     marginRight: 8,
     marginTop: 2,
-    flexShrink: 0,
   },
   logText: {
-    flex: 1,
+    width: '90%',
     fontSize: 13,
     fontFamily: 'monospace',
     lineHeight: 18,

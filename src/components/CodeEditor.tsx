@@ -1,8 +1,12 @@
 import React, { useRef, useEffect, useMemo } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useTheme } from '../context/ThemeContext';
 import { getEditorHtml } from '../assets/editorHtml';
+// @ts-ignore
+import { version as APP_VERSION } from '@root/package.json';
+
+const USER_AGENT = `GloomyConsole/${APP_VERSION} (${Platform.OS}; ${Platform.Version})`;
 
 interface CodeEditorProps {
   initialCode: string;
@@ -49,6 +53,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
         key={theme} // 테마 변경 시 WebView 재생성
         source={{ html: editorHTML }}
         onMessage={handleMessage}
+        // 기본 설정
         javaScriptEnabled={true}
         domStorageEnabled={true}
         originWhitelist={['*']}
@@ -56,7 +61,28 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
         scrollEnabled={true}
         nestedScrollEnabled={true}
         androidLayerType="hardware"
-        webviewDebuggingEnabled={__DEV__} // 개발 모드에서만 디버깅 허용
+        webviewDebuggingEnabled={__DEV__}
+        // User Agent 및 추가 정보
+        userAgent={USER_AGENT}
+        applicationNameForUserAgent={`GloomyConsole/${APP_VERSION}`}
+        // 캐시 및 저장소
+        cacheEnabled={true}
+        incognito={false}
+        // 미디어 설정
+        allowsInlineMediaPlayback={true}
+        mediaPlaybackRequiresUserAction={false}
+        // 보안 및 혼합 콘텐츠
+        mixedContentMode="compatibility"
+        allowUniversalAccessFromFileURLs={true}
+        allowFileAccessFromFileURLs={true}
+        // 성능
+        renderToHardwareTextureAndroid={true}
+        setSupportMultipleWindows={false}
+        // 접근성
+        javaScriptCanOpenWindowsAutomatically={true}
+        geolocationEnabled={false}
+        // 텍스트 줌 비활성화 (에디터용)
+        textZoom={100}
       />
     </View>
   );
@@ -64,10 +90,10 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: '100%',
   },
   webview: {
-    flex: 1,
+    height: '100%',
     backgroundColor: 'transparent',
   },
 });

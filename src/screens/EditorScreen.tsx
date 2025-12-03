@@ -5,6 +5,9 @@ import {
   TouchableOpacity,
   Text,
   Alert,
+  ScrollView,
+  useWindowDimensions,
+  Platform,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import CodeEditor from '../components/CodeEditor';
@@ -14,6 +17,10 @@ import { useCodeHistory } from '../hooks/useCodeHistory';
 import StorageService from '../services/StorageService';
 import { useTheme } from '../context/ThemeContext';
 import { getDirectExecutionHtml } from '../assets/executionHtml';
+// @ts-ignore
+import { version as APP_VERSION } from '@root/package.json';
+
+const USER_AGENT = `GloomyConsole/${APP_VERSION} (${Platform.OS}; ${Platform.Version})`;
 
 const INITIAL_CODE = `// Write your JavaScript code here
 console.log("Hello, World!");`;
@@ -24,7 +31,7 @@ const EditorScreen: React.FC = () => {
   const { code, updateCode, undo, redo, canUndo, canRedo } = useCodeHistory(initialCode);
   const [logs, setLogs] = useState<ConsoleLog[]>([]);
   const [isRunning, setIsRunning] = useState(false);
-  const executionWebViewRef = useRef<WebView>(null);
+  const [webViewKey, setWebViewKey] = useState(0);
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -102,12 +109,8 @@ const EditorScreen: React.FC = () => {
   };
 
   const stopExecution = () => {
-    executionWebViewRef.current?.injectJavaScript(`
-      document.open();
-      document.write('<html><body></body></html>');
-      document.close();
-    `);
-
+    // WebView를 제거하여 실행 중지
+    setWebViewKey(0);
     setIsRunning(false);
     setLogs(prev => [
       ...prev,
@@ -122,14 +125,8 @@ const EditorScreen: React.FC = () => {
   const handleRun = () => {
     setIsRunning(true);
     setLogs([]);
-
-    const executionHTML = getDirectExecutionHtml(code);
-
-    executionWebViewRef.current?.injectJavaScript(`
-      document.open();
-      document.write(${JSON.stringify(executionHTML)});
-      document.close();
-    `);
+    // WebView를 새로 생성하여 이전 상태 완전 초기화
+    setWebViewKey(prev => prev + 1);
   };
 
   const handleExecutionMessage = (event: any) => {
@@ -158,9 +155,20 @@ const EditorScreen: React.FC = () => {
     setLogs([]);
   };
 
-  return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.editorSection, { borderBottomColor: colors.border }]}>
+  const { height, width } = useWindowDimensions();
+  const isLandscape = width > height;
+
+  // vh 단위처럼 사용 (header 높이 약 50px 제외)
+  const availableHeight = height - 50;
+  const editorHeight = isLandscape ? 250 : availableHeight * 0.45;
+  const consoleHeight = isLandscape ? 300 : availableHeight * 0.40;
+
+  const content = (
+    <View style={styles.contentWrapper}>
+      <View style={[
+        styles.editorSection,
+        { borderBottomColor: colors.border, height: editorHeight }
+      ]}>
         <CodeEditor
           initialCode={initialCode}
           onCodeChange={handleCodeChange}
@@ -207,28 +215,69 @@ const EditorScreen: React.FC = () => {
         )}
       </View>
 
-      <View style={styles.consoleSection}>
+      <View style={[styles.consoleSection, { height: consoleHeight }]}>
         <ConsoleOutput logs={logs} onClear={handleClearLogs} />
       </View>
 
-      <WebView
-        ref={executionWebViewRef}
-        source={{ html: '<html><body></body></html>' }}
-        onMessage={handleExecutionMessage}
-        javaScriptEnabled={true}
-        style={{ height: 0, width: 0 }}
-        webviewDebuggingEnabled={__DEV__}
-      />
+      {webViewKey > 0 && (
+        <WebView
+          key={webViewKey}
+          source={{ html: getDirectExecutionHtml(code) }}
+          onMessage={handleExecutionMessage}
+          style={{ height: 0, width: 0 }}
+          // 기본 설정
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          webviewDebuggingEnabled={__DEV__}
+          // User Agent
+          userAgent={USER_AGENT}
+          applicationNameForUserAgent={`GloomyConsole/${APP_VERSION}`}
+          // 캐시 비활성화 (매번 새로 실행)
+          cacheEnabled={false}
+          incognito={true}
+          // 보안 설정
+          mixedContentMode="compatibility"
+          allowUniversalAccessFromFileURLs={true}
+          // 성능
+          androidLayerType="hardware"
+          renderToHardwareTextureAndroid={true}
+        />
+      )}
     </View>
+  );
+
+  if (isLandscape) {
+    return (
+      <ScrollView
+        style={[styles.container, { backgroundColor: colors.background }]}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {content}
+      </ScrollView>
+    );
+  }
+  return (
+    <ScrollView
+        style={[styles.container, { backgroundColor: colors.background }]}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {content}
+      </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: '100%',
+  },
+  contentWrapper: {
+    height: '100%',
+  },
+  scrollContent: {
+    minHeight: '100%',
   },
   editorSection: {
-    flex: 3,
+    height: 280,
     borderBottomWidth: 1,
   },
   actionBar: {
@@ -273,8 +322,7 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   consoleSection: {
-    flex: 1,
-    minHeight: 150,
+    height: 300,
   },
 });
 

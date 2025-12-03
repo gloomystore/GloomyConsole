@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StatusBar,
   StyleSheet,
@@ -14,6 +14,7 @@ import DrawerMenu from './components/DrawerMenu';
 import EditorScreen from './screens/EditorScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import LicensesScreen from './screens/LicensesScreen';
+import { checkForUpdate } from './utils/versionCheck';
 
 // 초승달 아이콘 컴포넌트
 const CrescentMoonIcon: React.FC<{ size?: number; color?: string }> = ({
@@ -35,6 +36,11 @@ const MainApp: React.FC = () => {
   const { colors, theme } = useTheme();
   const [currentScreen, setCurrentScreen] = useState<ScreenName>('Home');
   const [menuVisible, setMenuVisible] = useState(false);
+
+  // 앱 시작 시 업데이트 확인
+  useEffect(() => {
+    checkForUpdate();
+  }, []);
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -106,7 +112,7 @@ export { colors } from './theme/colors';
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: '100%',
   },
   header: {
     flexDirection: 'row',
@@ -129,7 +135,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   content: {
-    flex: 1,
+    height: '93%',
   },
 });
 

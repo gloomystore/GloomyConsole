@@ -1,6 +1,11 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+
+// package.json에서 버전 읽기
+def packageJsonText = file("../../package.json").text
+def versionMatcher = packageJsonText =~ /"version"\s*:\s*"([^"]+)"/
+def appVersion = versionMatcher ? versionMatcher[0][1] : "1.0.0"
 /* apply from: file("../../node_modules/@react-native-vector-icons/material-icons/fonts.gradle") */
 apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
 
@@ -85,7 +90,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName appVersion
     }
     signingConfigs {
         debug {

@@ -40,8 +40,6 @@ echo -e "${YELLOW}Creating archive...${NC}"
 # zip 생성 - 명시적으로 모든 제외 패턴 나열
 zip -r "$ZIP_NAME" . \
     -x "*.zip" \
-    -x "zip.sh" \
-    -x "setup-project.sh" \
     \
     -x ".gitignore" \
     \

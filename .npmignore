@@ -1,0 +1,94 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+android/app/build/
+android/build/
+android/.gradle/
+ios/build/
+ios/Pods/
+*.jsbundle
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test
+__tests__/
+coverage/
+*.test.js
+*.test.ts
+*.test.tsx
+*.spec.js
+*.spec.ts
+*.spec.tsx
+
+# Environment
+.env
+.env.*
+
+# Secrets
+*.keystore
+!debug.keystore
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.secret
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.metro-health-check*
+
+# Store listing (internal use)
+store-listing/
+
+# Scripts
+zip.sh
+setup-project.sh
+*.zip
+
+# Development
+.cxx/
+.kotlin/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+.xcode.env.local
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Vendor
+vendor/
+
+# Local config
+local.properties
+
+# Documentation images (use URL instead)
+docs/images/*.svg

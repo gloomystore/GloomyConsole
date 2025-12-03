@@ -96,7 +96,7 @@ android {
         applicationId "com.gloomyconsole"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode calculatedVersionCode
+        versionCode 1calculatedVersionCode
         versionName appVersion
 
         // 앱 리소스 설정

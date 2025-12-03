@@ -1,27 +1,40 @@
 {
   "name": "gloomy-console",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "private": true,
   "displayName": "Gloomy Console",
   "description": "A powerful mobile JavaScript console and code editor for developers. Write, run, and debug JavaScript code directly on your Android device with syntax highlighting, auto-completion, and an interactive console output with expandable object inspection.",
   "author": {
     "name": "GloomyStore",
+    "email": "pikchu3333@gmail.com",
     "url": "https://github.com/gloomystore"
   },
-  "license": "MIT",
-  "homepage": "https://github.com/gloomystore/gloomy-console",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/gloomystore/GloomyConsole",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gloomystore/gloomy-console.git"
+    "url": "https://github.com/gloomystore/GloomyConsole.git"
   },
   "bugs": {
-    "url": "https://github.com/gloomystore/gloomy-console/issues"
+    "url": "https://github.com/gloomystore/GloomyConsole/issues",
+    "email": "pikchu3333@gmail.com"
   },
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://github.com/sponsors/gloomystore"
+    },
+    {
+      "type": "buymeacoffee",
+      "url": "https://buymeacoffee.com/gloomystore"
+    }
+  ],
   "keywords": [
     "javascript",
     "console",
     "mobile",
     "android",
+    "ios",
     "react-native",
     "code-editor",
     "developer-tools",
@@ -32,7 +45,9 @@
     "repl",
     "interpreter",
     "ide",
-    "programming"
+    "programming",
+    "offline",
+    "snippet-manager"
   ],
   "scripts": {
     "android": "react-native run-android",

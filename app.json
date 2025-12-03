@@ -43,8 +43,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gloomystore/gloomy-console"
+    "url": "https://github.com/gloomystore/GloomyConsole"
   },
-  "license": "MIT",
-  "privacyPolicy": "https://gloomystore.github.io/gloomy-console-versions/privacy-policy.html"
+  "license": "Apache-2.0",
+  "privacyPolicy": "https://gloomystore.github.io/GloomyConsole/privacy-policy.html"
 }

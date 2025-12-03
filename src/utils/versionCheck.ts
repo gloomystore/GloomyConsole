@@ -2,7 +2,7 @@ import { Alert, Linking } from 'react-native';
 // @ts-ignore
 import { version as CURRENT_VERSION } from '@root/package.json';
 
-const VERSION_URL = 'https://gloomystore.github.io/gloomy-console-versions/latest.json';
+const VERSION_URL = 'https://gloomystore.github.io/GloomyConsole/latest.json';
 
 interface VersionInfo {
   version: string;

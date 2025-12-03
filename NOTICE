@@ -1,0 +1,63 @@
+Gloomy Console
+Copyright 2025 GloomyStore (pikchu3333@gmail.com)
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+
+This project includes the following third-party software:
+
+--------------------------------------------------------------------------------
+React Native
+Copyright (c) Meta Platforms, Inc. and affiliates.
+Licensed under the MIT License
+https://github.com/facebook/react-native
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+CodeMirror
+Copyright (c) by Marijn Haverbeke and others
+Licensed under the MIT License
+https://codemirror.net/
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+Babel
+Copyright (c) 2014-present Sebastian McKenzie and other contributors
+Licensed under the MIT License
+https://babeljs.io/
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+React Navigation
+Copyright (c) 2017 React Navigation Contributors
+Licensed under the MIT License
+https://reactnavigation.org/
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+React Native Vector Icons
+Copyright (c) 2015 Joel Arvidsson
+Licensed under the MIT License
+https://github.com/oblador/react-native-vector-icons
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+React Native WebView
+Copyright (c) 2015-present, Facebook, Inc.
+Licensed under the MIT License
+https://github.com/react-native-webview/react-native-webview
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+AsyncStorage
+Copyright (c) 2015-present, Facebook, Inc.
+Licensed under the MIT License
+https://github.com/react-native-async-storage/async-storage
+--------------------------------------------------------------------------------
+
+================================================================================
+
+모바일 개발자를 위해 ❤️로 만들었습니다.
+Made with ❤️ for mobile developers.

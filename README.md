@@ -58,20 +58,13 @@ _(여기에 앱 스크린샷을 추가하세요)_
 
 ## 🛠️ 설치
 
-### 1단계: 저장소 클론
-
-```bash
-git clone https://github.com/yourusername/GloomyConsole.git
-cd GloomyConsole
-```
-
-### 2단계: 의존성 설치
+### 1단계: 의존성 설치
 
 ```bash
 npm install
 ```
 
-### 3단계: iOS 의존성 설치 (macOS 전용)
+### 2단계: iOS 의존성 설치 (macOS 전용)
 
 ```bash
 cd ios && pod install && cd ..
@@ -79,7 +72,7 @@ cd ios && pod install && cd ..
 
 > 💡 `pod install`이 실패하면 `pod repo update` 후 다시 시도하세요.
 
-### 4단계: 환경 설정
+### 3단계: 환경 설정
 
 #### macOS 설정
 
@@ -292,6 +285,7 @@ xcode-select --install
 **2. 시뮬레이터 시작**
 
 Xcode 열기:
+
 - **Xcode** → **Open Developer Tool** → **Simulator**
 - 또는 터미널에서: `open -a Simulator`
 
@@ -318,12 +312,14 @@ npm run ios -- --simulator="iPhone 15 Pro"
 **1. Apple Developer 계정 설정**
 
 Xcode에서:
+
 - **Xcode** → **Settings** → **Accounts**
 - Apple ID 추가 (무료 계정도 가능)
 
 **2. 프로젝트 설정**
 
 Xcode에서 `ios/GloomyConsole.xcworkspace` 열기:
+
 - **Signing & Capabilities** 탭 선택
 - **Team** 선택 (본인 Apple ID)
 - **Bundle Identifier**가 고유한지 확인
@@ -339,6 +335,7 @@ npm run ios -- --device
 ```
 
 또는 Xcode에서 직접:
+
 - 상단에서 연결된 기기 선택
 - ▶️ (Run) 버튼 클릭
 
@@ -591,12 +588,14 @@ npm run ios
 #### iOS 시뮬레이터가 느림
 
 Xcode에서:
+
 - **Product** → **Destination** → 더 낮은 iOS 버전의 시뮬레이터 선택
 - 또는 실제 기기 사용 권장
 
 #### "Signing requires a development team" 오류
 
 Xcode에서 `ios/GloomyConsole.xcworkspace` 열기:
+
 - **Signing & Capabilities** 탭
 - **Team** 드롭다운에서 본인 Apple ID 선택
 
@@ -698,6 +697,7 @@ open ios/GloomyConsole.xcworkspace
 ```
 
 Xcode에서:
+
 - 상단 기기 선택에서 **"Any iOS Device (arm64)"** 선택
 - **Product** → **Archive** 클릭
 - 빌드 완료까지 대기
@@ -705,6 +705,7 @@ Xcode에서:
 **3. App Store Connect에 업로드**
 
 Archive 완료 후:
+
 - **Organizer** 창이 자동으로 열림
 - **Distribute App** 클릭
 - **App Store Connect** 선택
@@ -713,6 +714,7 @@ Archive 완료 후:
 **4. TestFlight 또는 App Store 제출**
 
 [App Store Connect](https://appstoreconnect.apple.com)에서:
+
 - TestFlight: 내부/외부 테스터에게 배포
 - App Store: 검토 제출
 
@@ -772,9 +774,9 @@ Archive 완료 후:
 
 ## 📧 연락처
 
-**프로젝트 링크:** [https://github.com/yourusername/GloomyConsole](https://github.com/yourusername/GloomyConsole)
+**프로젝트 링크:** [https://github.com/gloomystore/GloomyConsole](https://github.com/gloomystore/GloomyConsole)
 
-**이슈:** [https://github.com/yourusername/GloomyConsole/issues](https://github.com/yourusername/GloomyConsole/issues)
+**이슈:** [https://github.com/gloomystore/GloomyConsole/issues](https://github.com/gloomystore/GloomyConsole/issues)
 
 ---
 
